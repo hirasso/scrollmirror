@@ -5,6 +5,8 @@ on:
     branches: [main, next]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *" # monthly, keeps a main run for the README badge
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
