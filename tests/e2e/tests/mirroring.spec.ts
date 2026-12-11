@@ -7,7 +7,7 @@ test.describe("Mirroring", () => {
   });
 
   test("mirrors vertical scroll positions", async ({ page }) => {
-    page.setViewportSize({ width: 1000, height: 1000 });
+    await page.setViewportSize({ width: 1000, height: 1000 });
     await page.getByTestId("first-vertical").scrollIntoViewIfNeeded();
     await scrollToEnd(page, "first-vertical");
     await sleep(1000);
@@ -15,7 +15,7 @@ test.describe("Mirroring", () => {
   });
 
   test("mirrors horizontal scroll positions", async ({ page }) => {
-    page.setViewportSize({ width: 1000, height: 1000 });
+    await page.setViewportSize({ width: 1000, height: 1000 });
     await page.getByTestId("third-horizontal").scrollIntoViewIfNeeded();
     await scrollToEnd(page, "first-horizontal");
     await sleep(1000);
@@ -28,7 +28,7 @@ test.describe("Mirroring", () => {
     page,
     browserName,
   }) => {
-    page.setViewportSize({ width: 1000, height: 1000 });
+    await page.setViewportSize({ width: 1000, height: 1000 });
     await page.getByTestId("first-both").scrollIntoViewIfNeeded();
     await scrollToEnd(page, "first-both");
     await sleep(2000);
@@ -38,7 +38,7 @@ test.describe("Mirroring", () => {
   test("mirrors positions to and from the root", async ({ page }) => {
     await page.goto("/root");
     // root > element
-    page.setViewportSize({ width: 1400, height: 1000 });
+    await page.setViewportSize({ width: 1400, height: 1000 });
     await scrollToEnd(page);
     await sleep(1000);
     await expect(page.getByTestId("scroller_tile--last")).toBeInViewport();

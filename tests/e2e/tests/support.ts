@@ -26,13 +26,19 @@ export function scrollTo(
 ) {
   return page.evaluate(
     (args) => {
+      /** instant: the docs set `scroll-behavior: smooth`, which races with the assertions */
+      const options: ScrollToOptions = {
+        left: args.position.x,
+        top: args.position.y,
+        behavior: "instant",
+      };
       if (args.testId) {
         window.document
           .querySelector(`[data-testid="${args.testId}"]`)
-          ?.scrollTo(args.position.x, args.position.y);
+          ?.scrollTo(options);
         return;
       }
-      window.scrollTo(args.position.x, args.position.y);
+      window.scrollTo(options);
     },
     {
       position: {
@@ -49,10 +55,18 @@ export function scrollToEnd(page: Page, testId?: string) {
     (args) => {
       if (args.testId) {
         const el = document.querySelector(`[data-testid="${args.testId}"]`)!;
-        el.scrollTo(el.scrollWidth, el.scrollHeight);
+        el.scrollTo({
+          left: el.scrollWidth,
+          top: el.scrollHeight,
+          behavior: "instant",
+        });
         return;
       }
-      window.scrollTo(document.body.scrollWidth, document.body.scrollHeight);
+      window.scrollTo({
+        left: document.body.scrollWidth,
+        top: document.body.scrollHeight,
+        behavior: "instant",
+      });
     },
     { testId }
   );
@@ -72,8 +86,8 @@ export async function expectScrollPosition(
   const scrollY = await page.evaluate((testId): ScrollPosition => {
     if (!testId)
       return {
-        x: window.scrollY,
-        y: window.scrollX,
+        x: window.scrollX,
+        y: window.scrollY,
       };
     const el = window.document.querySelector(`[data-testid="${testId}"]`);
     if (!el) return { x: -1, y: -1 };
